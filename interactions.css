@@ -60,7 +60,10 @@ main#home>[aria-live]{position:relative}
  body>section:before,main#home:before{background-size:720px 480px;opacity:0.0665}
  body>#about:before,body>.lead:before{opacity:0.063}
 }
-@media(prefers-reduced-motion:no-preference){
- @keyframes assemble-lines{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
- main#home:before,body>.lead:before{animation:assemble-lines 1.1s steps(20) backwards}
+/* Keep the top of each hero clear and fade the large pattern in below. */
+main#home:before,body>.lead:before{
+ mask-image:linear-gradient(to bottom,transparent 0 32%,#000 94%),var(--side-fade);
+ mask-composite:intersect;
 }
+main#home:before{--side-fade:linear-gradient(90deg,black,transparent 43%,transparent 85%,#0008)}
+body>.lead:before{--side-fade:linear-gradient(90deg,#0005,transparent 32%,#0004 54%,#000 90%)}
