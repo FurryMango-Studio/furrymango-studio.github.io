@@ -1,0 +1,36 @@
+@media(prefers-reduced-motion:no-preference){
+ @keyframes pixels-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes lift-in{from{opacity:0;translate:0 14px}}
+ @keyframes line-in{from{scale:0 1}}
+ @keyframes light-pass{from{background-position:145% 0}to{background-position:-45% 0}}
+ @keyframes notch{from{clip-path:inset(40% 48%)}to{clip-path:inset(0)}}
+ .reading-line{position:fixed;inset:0 0 auto;height:3px;z-index:12;pointer-events:none;transform-origin:left;background:repeating-linear-gradient(90deg,white 0 9px,transparent 9px 12px);filter:drop-shadow(0 1px 2px #111)}
+ header nav a{position:relative}
+ header nav a:after{content:"";position:absolute;inset:auto 0 -7px;height:3px;background:repeating-linear-gradient(90deg,white 0 6px,transparent 6px 9px);transform-origin:left;scale:0 1;transition:scale .25s steps(7)}
+ header nav a:is(:hover,:focus-visible):after{scale:1}
+ header nav a:hover{text-decoration:none}
+ .brand:is(:hover,:focus-visible) .seal{animation:notch .48s steps(9)}
+ .lead h1,.lead p,.lead .action,.sample:not([hidden]),details[open] p{animation:lift-in .46s cubic-bezier(.2,.7,.2,1) backwards}
+ .lead p{animation-delay:.1s}.lead .action{animation-delay:.2s}
+ .seen.kicker:before{animation:pixels-in .55s steps(10)}
+ .seen.entry,.seen.contact,.seen.guide li,.services .seen,.seen.filters{animation:lift-in .52s ease-out backwards;animation-delay:var(--lag,0ms)}
+ .services h3,.contact,.entry,.guide details{position:relative}
+ .services h3:after{content:"";height:5px;flex:1;background:repeating-linear-gradient(#555 0 1px,transparent 1px 4px);transform-origin:left}
+ .services h3.seen:after{animation:line-in .85s steps(26) backwards}
+ .services h3.seen span{animation:notch .42s steps(8)}
+ .contact.seen:before,.entry:before{content:"";position:absolute;inset:-4px 0 auto;height:4px;background:linear-gradient(90deg,transparent 38%,#fff 46% 54%,transparent 62%) 145% 0 / 300% 100% no-repeat;pointer-events:none}
+ .contact.seen:before,.entry:is(:hover,:focus-visible):before{animation:light-pass 1.2s ease-in-out}
+ .entry img,.entry .more,.entry .protocol,.contact button,.copy,.project em,.shift{transition:translate .25s steps(5),background-color .2s,color .2s}
+ .entry:is(:hover,:focus-visible) img{translate:0 -5px}
+ .entry:is(:hover,:focus-visible) .more,.project:hover em{translate:5px 0}
+ .shift:hover{translate:0 -3px}
+ .guide details[open] summary{color:white}
+ .guide summary{transition:padding .25s,color .25s;color:#ccc}
+ .guide summary:hover,.guide details[open] summary{padding-left:10px}
+ .guide ol li:nth-child(2){--lag:80ms}.guide ol li:nth-child(3){--lag:160ms}
+ .guide .seen.kicker,.directory h2.seen{animation:lift-in .5s ease-out}
+ #issues .filters :focus-visible{outline:2px dashed white;outline-offset:3px}
+ #issues tr{transition:background-color .24s}
+ .pixel-echo{position:fixed;width:5px;height:5px;background:white;pointer-events:none;z-index:20;box-shadow:0 0 1px #000}
+}
+@media(prefers-reduced-motion:reduce){.reading-line,.pixel-echo{display:none}}
