@@ -16,6 +16,28 @@
  marker.setAttribute('aria-hidden','true')
  header.append(marker)
  let active=null
+ let hovered=null
+ let indicated=null
+ for(const link of links){
+  link.addEventListener('pointerenter',event=>{
+   if(event.pointerType==='touch')return
+   hovered=link
+   progress()
+  })
+  function release(){
+   if(hovered!==link)return
+   hovered=null
+   progress()
+  }
+  link.addEventListener('pointerleave',release)
+  link.addEventListener('pointercancel',release)
+ }
+ function clearPreview(){
+  hovered=null
+  progress()
+ }
+ window.addEventListener('blur',clearPreview)
+ window.addEventListener('pageshow',clearPreview)
  function updateMarker(){
   let target=developer
   if(sections.length){
@@ -30,18 +52,20 @@
    if(target===sections[0].link && !target.offsetWidth)target=brand
   }
   if(!target)return
+  // A pointer preview moves the marker without changing the current location.
+  if(active!==target){
+   if(active)active.removeAttribute('aria-current')
+   if(!developer)target.setAttribute('aria-current','location')
+   active=target
+  }
+  if(hovered && hovered.offsetWidth)target=hovered
   const box=header.getBoundingClientRect()
   const rect=(target===brand?brand.querySelector('.seal'):target).getBoundingClientRect()
   const x=Math.round(rect.left-box.left-header.clientLeft)
   const y=Math.round(Math.min(rect.bottom-box.top-header.clientTop+(rect.height<32?5:-3),header.clientHeight-9))
   const width=Math.round(rect.width)
-  const changed=active!==target
-  const start=changed && active?marker.getBoundingClientRect():null
-  if(changed){
-   if(active)active.removeAttribute('aria-current')
-   if(!developer)target.setAttribute('aria-current','location')
-   active=target
-  }
+  const start=indicated && indicated!==target?marker.getBoundingClientRect():null
+  indicated=target
   marker.style.left=x+'px'
   marker.style.top=y+'px'
   marker.style.width=width+'px'
