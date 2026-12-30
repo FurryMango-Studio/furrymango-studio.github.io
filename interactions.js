@@ -5,6 +5,57 @@
  line.setAttribute('aria-hidden','true')
  document.body.append(line)
  const header=document.querySelector('header')
+ const nav=header.querySelector('nav')
+ const brand=header.querySelector('.brand')
+ const links=Array.from(nav.querySelectorAll('a'))
+ const sections=links.filter(a=>a.getAttribute('href').startsWith('#'))
+  .map(link=>({link,section:document.querySelector(link.hash)}))
+ const developer=nav.querySelector('[aria-current]')
+ const marker=document.createElement('i')
+ marker.className='nav-marker'
+ marker.setAttribute('aria-hidden','true')
+ header.append(marker)
+ let active=null
+ function updateMarker(){
+  let target=developer
+  if(sections.length){
+   const threshold=Math.min(innerHeight*.32,260)
+   target=sections[0].link
+   for(const {link,section} of sections){
+    if(section.getBoundingClientRect().top<=threshold)target=link
+   }
+   if(scrollY>0 && innerHeight+scrollY>=document.documentElement.scrollHeight-2){
+    target=sections[sections.length-1].link
+   }
+   if(target===sections[0].link && !target.offsetWidth)target=brand
+  }
+  if(!target)return
+  const box=header.getBoundingClientRect()
+  const rect=(target===brand?brand.querySelector('.seal'):target).getBoundingClientRect()
+  const x=Math.round(rect.left-box.left-header.clientLeft)
+  const y=Math.round(Math.min(rect.bottom-box.top-header.clientTop+(rect.height<32?5:-3),header.clientHeight-9))
+  const width=Math.round(rect.width)
+  const changed=active!==target
+  const start=changed && active?marker.getBoundingClientRect():null
+  if(changed){
+   if(active)active.removeAttribute('aria-current')
+   if(!developer)target.setAttribute('aria-current','location')
+   active=target
+  }
+  marker.style.left=x+'px'
+  marker.style.top=y+'px'
+  marker.style.width=width+'px'
+  if(start && !reduce.matches && marker.animate){
+   const dx=start.left-box.left-header.clientLeft-x
+   const dy=start.top-box.top-header.clientTop-y
+   marker.getAnimations().forEach(animation=>animation.cancel())
+   marker.animate([
+    {transform:'translate('+dx+'px,'+dy+'px)',width:start.width+'px'},
+    {transform:'translate('+Math.round(dx*.45)+'px,'+Math.round(dy*.4)+'px)',width:Math.max(width,start.width)+14+'px',offset:.45},
+    {transform:'translate(0,0)',width:width+'px'}
+   ],{duration:290,easing:'steps(12,end)'})
+  }
+ }
  function pinNav(){
   header.classList.toggle('compact',scrollY>0)
  }
@@ -16,6 +67,7 @@
   pending=true
   requestAnimationFrame(()=>{
    pinNav()
+   updateMarker()
    const height=document.documentElement.scrollHeight-innerHeight
    line.style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/Math.max(1,height)))+')'
    pending=false
@@ -24,7 +76,12 @@
  window.addEventListener('scroll',progress,{passive:true})
  window.addEventListener('resize',progress)
  reduce.addEventListener('change',progress)
- if('ResizeObserver' in window)new ResizeObserver(progress).observe(document.body)
+ if('ResizeObserver' in window){
+  const observer=new ResizeObserver(progress)
+  for(const node of [document.body,header,nav,brand])observer.observe(node)
+ }
+ window.addEventListener('pageshow',progress)
+ document.fonts?.ready.then(progress)
  progress()
 
  if('IntersectionObserver' in window){

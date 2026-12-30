@@ -111,3 +111,14 @@ header.compact nav a:after{bottom:1px}
  header.compact nav{gap:4px;font-size:clamp(12px,3.3vw,14px)}
  header.compact .seal{width:26px;height:31px}
 }
+
+/* One continuous indicator for the active section, including the mobile logo. */
+header nav a{color:#b6b6b6;transition:color .18s}
+header nav a:is([aria-current],:hover,:focus-visible){color:white;text-decoration:none}
+header nav a[aria-current]{text-shadow:0 0 10px #ffffff55;-webkit-text-stroke:.35px}
+header nav a:after{display:none}
+.nav-marker{position:absolute;pointer-events:none;height:3px;z-index:1;
+ background:linear-gradient(90deg,#fff 0 4px,transparent 4px 7px,#fff 7px calc(100% - 7px),transparent calc(100% - 7px) calc(100% - 4px),#fff calc(100% - 4px))}
+.nav-marker:before{content:"";position:absolute;width:4px;height:3px;top:-2px;left:0;background:white;box-shadow:none}
+.nav-marker:after{content:"";position:absolute;width:4px;height:3px;top:-2px;right:0;background:white}
+@media(prefers-reduced-motion:reduce){header nav a{transition:none}}
