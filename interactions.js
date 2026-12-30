@@ -4,11 +4,18 @@
  line.className='reading-line'
  line.setAttribute('aria-hidden','true')
  document.body.append(line)
+ const header=document.querySelector('header')
+ function pinNav(){
+  header.classList.toggle('compact',scrollY>0 && scrollY>=Math.min(64,document.documentElement.scrollHeight-innerHeight-1))
+ }
+ pinNav()
+ window.addEventListener('pageshow',pinNav)
  let pending=false
  function progress(){
-  if(pending||reduce.matches)return
+  if(pending)return
   pending=true
   requestAnimationFrame(()=>{
+   pinNav()
    const height=document.documentElement.scrollHeight-innerHeight
    line.style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/Math.max(1,height)))+')'
    pending=false

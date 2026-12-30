@@ -81,3 +81,32 @@ header nav [aria-current]{text-decoration:underline;text-underline-offset:7px}
  #about p{font-size:14px}
  .contact{gap:12px}.contact span{width:100%}.contact strong{font-size:20px}
 }
+
+/* Keep navigation available without shifting page content. */
+html{scroll-padding-top:68px}
+body>header{position:fixed;z-index:10}
+header.compact{height:56px;background:#070707fa;box-shadow:0 5px 20px #0004;padding-bottom:4px}
+header.compact:after{height:5px}
+header.compact .seal{width:30px;height:36px}
+header.compact .brand{font-size:16px;letter-spacing:2px;gap:10px}
+header.compact .brand small{display:none}
+header.compact .git{padding:6px 14px}
+header.compact nav a{display:flex;align-items:center;min-height:40px;padding:0}
+header.compact nav a:after{bottom:1px}
+@media(prefers-reduced-motion:no-preference){
+ body>header{transition:height .24s ease,background-color .24s,box-shadow .24s}
+ header .seal{transition:width .24s,height .24s}
+}
+@media(max-width:760px){
+ header:not(.compact) nav a:last-child{display:block}
+ header.compact nav a:first-child{display:none}
+ header.compact{padding-inline:4vw;gap:10px}
+ header.compact nav{gap:12px}
+}
+@media(max-width:530px){
+ header.compact{height:52px;flex-direction:row}
+ header.compact .brand div{display:none}
+ header.compact .brand{flex:none;min-width:32px;min-height:42px}
+ header.compact nav{gap:4px;font-size:clamp(12px,3.3vw,14px)}
+ header.compact .seal{width:26px;height:31px}
+}
