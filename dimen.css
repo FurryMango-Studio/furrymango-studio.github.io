@@ -1,0 +1,62 @@
+html{background:#090909}
+header{background:#060606ed;border:0;height:90px}
+header:after,footer:before{
+ content:"";position:absolute;left:0;right:0;bottom:0;height:9px;
+ background:repeating-linear-gradient(#555 0 1px,transparent 1px 4px);
+ mask:repeating-linear-gradient(90deg,black 0 152px,transparent 152px 156px,black 156px 160px,transparent 160px 164px)
+}
+.seal{width:45px;height:54px;background:black url(images/dimen.png) center 52%/215% auto no-repeat;image-rendering:pixelated}
+.brand{letter-spacing:3px;font-size:20px;gap:15px}
+.brand small{letter-spacing:3px;font:10px monospace;letter-spacing:3px;margin-top:5px}
+nav a:first-child{border:0}
+nav a:hover{text-decoration:underline;text-underline-offset:7px}
+.git,.action,.arrow,.thumb,article div,dialog{border-radius:0}
+.git,.arrow{border:1px solid #ffffff80;font-family:monospace}
+#scene{filter:saturate(.72)}
+main:after{background:linear-gradient(90deg,#060606e6,transparent 85%),linear-gradient(#05050588,transparent 45%,#09090922 62%,#090909)}
+.frame{position:absolute;inset:114px 2.4vw 14px;pointer-events:none;border:7px double #ffffff90;outline:2px solid #ffffff90;outline-offset:3px;mask:linear-gradient(90deg,black 72px,transparent 72px calc(100% - 72px),black 0),linear-gradient(black 72px,transparent 72px calc(100% - 72px),black 0);mask-composite:intersect}
+.kicker{font: bold 12px monospace;letter-spacing:2px}
+.kicker:before{width:39px;height:15px;background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 6px);mask:repeating-linear-gradient(0deg,black 0 3px,transparent 3px 6px)}
+h1{font-family:"Microsoft YaHei",sans-serif;font-weight:900;letter-spacing:.08em}
+.action{box-shadow:0 0 0 3px #111,0 0 0 4px #fff;color:#000;margin-left:4px}
+.action span,.arrow{font-family:monospace}
+.thumb[aria-pressed=true]{outline:3px double white}
+.bottom{bottom:52px}
+section{background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:28px 28px}
+article div{outline:1px solid #555;outline-offset:4px;margin:5px}
+article button:hover div{outline:3px double #fff}
+#about{background:#050505;display:flow-root;border-top:1px solid #333}
+.stamp{float:right;width:min(24vw,240px);image-rendering:pixelated;margin-left:5vw}
+footer{position:relative}footer:before{top:0}
+dialog{background:#080808;border:5px double #888}
+@media(max-width:720px){
+ header{height:74px}.seal{width:29px;height:35px}.brand{gap:7px;font-size:15px;letter-spacing:1px}.brand small{font-size:7px;letter-spacing:1.7px}
+ .frame{inset:94px 12px 12px;border:4px double #ffffff80;mask:linear-gradient(90deg,black 30px,transparent 30px calc(100% - 30px),black 0),linear-gradient(black 30px,transparent 30px calc(100% - 30px),black 0);mask-composite:intersect}
+ .kicker{font-size:10px;letter-spacing:1.5px}.bottom{bottom:48px}.stamp{width:26vw}
+}
+@media(max-width:360px){nav{gap:8px;font-size:12px}#count{display:none}.brand{font-size:14px}}
+
+@media(prefers-reduced-motion:no-preference){
+ @keyframes trace{
+  from{clip-path:polygon(0 0,0 0,0 100%,0 100%,0 0,100% 0,100% 100%,100% 100%,100% 0,0 0)}
+  to{clip-path:polygon(0 0,50% 0,50% 100%,0 100%,0 0,100% 0,100% 100%,50% 100%,50% 0,0 0)}
+ }
+ @keyframes enter{from{opacity:0;transform:translateY(16px)}}
+ @keyframes unfold{from{clip-path:inset(48% 30%);opacity:.25}to{clip-path:inset(0);opacity:1}}
+ @keyframes draw{from{transform:scaleX(0)}}
+ header:after{animation:draw .85s cubic-bezier(.2,.75,.25,1)}
+ .frame{animation:trace 1.2s steps(20) both}
+ .bottom{animation:enter .55s .22s backwards}
+ dialog[open]{animation:unfold .32s cubic-bezier(.16,.8,.2,1)}
+ .action,.arrow{position:relative;isolation:isolate;transition:color .22s}
+ .action:before,.arrow:before{content:"";position:absolute;inset:0;z-index:-1;background:#101010;transform:scaleX(0);transform-origin:left;transition:transform .24s steps(9)}
+ .arrow:before{background:white}
+ .action:hover:before,.arrow:hover:before{transform:scaleX(1)}
+ .action:hover{color:white}
+ .arrow:hover{color:black}
+ .action span{transition:transform .26s steps(4)}
+ .action:hover span{transform:translateX(6px)}
+ button:active{translate:0 2px}
+ .thumb:hover{transform:translateY(-4px)}
+}
+#tiles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2;filter:saturate(.72)}

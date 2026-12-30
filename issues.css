@@ -1,0 +1,39 @@
+#issues{border-top:3px double #555;background-color:#0b0b0b;color-scheme:dark}
+#issues .filters,#issues .summary{display:flex;gap:12px;align-items:center}
+#issues :is(input,select,button){border:1px solid #676767;background:#111;color:white;padding:12px 16px;font:14px "Microsoft YaHei",sans-serif;min-width:0;border-radius:0}
+#issues input{flex:1}
+#issues select{width:18%}
+#issues button:hover{background:white;color:black}
+#issues .summary{justify-content:space-between;font:13px monospace;color:#bbb;margin:26px 0 12px}
+#issues table{border-collapse:collapse;width:100%;background:#0d0d0d;border-block:4px double #888;font-size:15px;table-layout:fixed}
+#issues :is(td,th){text-align:left;padding:20px 16px;overflow-wrap:anywhere;border-bottom:1px solid #393939}
+#issues th{background:#202020;color:#ddd;font-size:13px;letter-spacing:2px}
+#issues th:first-child{width:10%}
+#issues th:nth-child(2){width:19%}
+#issues th:nth-child(4){width:16%}
+#issues th:last-child{width:17%}
+#issues td:first-child,#issues td:last-child{font:14px monospace;color:#bbb}
+#issues tbody tr:hover{background:#1b1b1b;box-shadow:inset 3px 0 white}
+#issues td:nth-child(4):before{content:"";display:inline-block;width:8px;height:8px;border:1px solid white;margin-right:8px;background:repeating-linear-gradient(135deg,#fff 0 1px,transparent 1px 3px)}
+#issues td.done:before{background:white}
+#issues #empty{text-align:center;padding:35px}
+@media(max-width:900px){
+ #issues :is(td,th){padding:15px 7px;font-size:13px;letter-spacing:0}
+ #issues td:last-child{font-size:12px}
+}
+@media(max-width:720px){
+ header nav a:last-child{display:none}
+ #issues .filters{flex-wrap:wrap;gap:8px}
+ #issues input{flex:1 0 100%}
+ #issues select{flex:1}
+ #issues :is(input,select,button){padding:10px 6px;font-size:13px}
+ #issues .summary{font-size:11px}
+ #issues :is(td,th):last-child{display:none}
+ #issues th:first-child{width:13%}
+ #issues th:nth-child(2){width:21%}
+ #issues th:nth-child(4){width:23%}
+ #issues :is(td,th){padding:14px 3px;font-size:12px;line-height:1.7}
+ #issues td:first-child{font-size:11px}
+ #issues td:nth-child(4):before{width:5px;height:5px;margin-right:4px}
+ #issues td:nth-child(3):after{content:attr(data-date);display:block;color:#aaa;font:10px monospace;margin-top:6px}
+}
