@@ -22,7 +22,35 @@
 <p id="empty" hidden>没找到相关问题，试试别的关键词。</p>
 </section>
 <script src="issues-data.js"></script><script src="issues.js"></script>
-<section id="about"><img class="stamp" src="images/dimen.png" alt="蒂门工作室标志"><div class="kicker">ABOUT US</div><h2>蒂门工作室</h2><p>我们给《我的世界》中国版做地图和模组。除了跑酷地图，我们还做了建筑工具 Vertex 和配方查询模组《匠谱》。<br>想在《匠谱》里显示自家模组的配方？这里有一份<a href="showcrafting.html#examples" style="color:white;text-decoration:underline">联动示例</a>。</p></section>
+<section id="about" aria-labelledby="studio">
+<img class="stamp" src="images/dimen.png" alt="蒂门制造工作室标志">
+<div class="kicker">ABOUT US</div>
+<h2 id="studio">蒂门制造工作室</h2>
+<div class="services">
+<h3><span>01</span>存档转换</h3>
+<p>想换个版本继续玩原来的世界？我们可以帮你在网易基岩版、国际基岩版和国际 Java 版之间互转存档。</p>
+<p><b>支持版本</b>　Java 版 1.20.1～26.32 及对应基岩版。</p>
+<p>转换时可以保留原版方块的 NBT 数据和命令方块里的指令。跨版本时，我们也可以把基岩版指令改写成 Java 版格式，或从 Java 版转回基岩版。</p>
+<p class="limit">基岩版或 Java 版独有的指令无法转译。</p>
+<h3><span>02</span>跑酷地图定制</h3>
+<p>我们可以为你定制录视频用的跑酷地图。想在哪儿跑、路线要多难、打算录多久，都可以在群里聊。</p>
+</div>
+<div class="contact"><span>咨询服务 · QQ 群</span><strong id="groupNumber">697369237</strong><button id="copyGroup" aria-live="polite">复制群号</button></div>
+</section>
+<script>
+document.getElementById('copyGroup').onclick=async function(){
+ const number=document.getElementById('groupNumber')
+ try{
+  await navigator.clipboard.writeText(number.textContent)
+  this.textContent='已复制'
+ }catch{
+  window.getSelection().selectAllChildren(number)
+  this.textContent='请手动复制'
+ }
+ clearTimeout(this.resetTimer)
+ this.resetTimer=setTimeout(()=>this.textContent='复制群号',2400)
+}
+</script>
 <footer>© 蒂门工作室 <a href="https://github.com/FurryMango-Studio">GitHub ↗</a><a href="#home">回到顶部 ↑</a></footer>
 <dialog id="gallery" aria-labelledby="name"><div class="row"><b id="name"></b><button id="close" aria-label="关闭">×</button></div><img id="photo" alt=""><div class="row"><button class="arrow" id="back" aria-label="上一张">←</button><span id="caption"></span><button class="arrow" id="forward" aria-label="下一张">→</button></div></dialog>
 <script src="projects.js"></script>

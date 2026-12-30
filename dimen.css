@@ -64,3 +64,20 @@ header nav [aria-current]{text-decoration:underline;text-underline-offset:7px}
 @media(max-width:1050px){header nav{gap:18px}header .git{display:none}}
 @media(max-width:760px){header nav a:first-child,header nav a:last-child{display:none}header nav{gap:12px;font-size:13px}}
 @media(max-width:530px){header{height:102px;flex-direction:column;justify-content:center;gap:8px;padding-bottom:10px}header nav{width:100%;justify-content:space-between}header nav a:last-child{display:block}header nav a:first-child{display:none}header nav{font-size:12px;gap:4px}.frame{top:114px}}
+#about .services{max-width:740px;width:calc(100% - min(24vw,240px) - 5vw)}
+#about h3{display:flex;align-items:center;gap:15px;margin:32px 0 12px;font-size:21px}
+#about h3 span{font:15px monospace;border:3px double #aaa;padding:4px 7px}
+#about p{max-width:none;color:#ccc;margin-top:10px;line-height:1.85}
+#about b{color:white}
+#about .limit{border-left:3px solid #aaa;padding-left:13px;font-size:14px}
+.contact{clear:both;display:flex;align-items:center;gap:20px;flex-wrap:wrap;border-top:4px double #666;margin-top:36px;padding-top:26px}
+.contact strong{font: bold 24px monospace;letter-spacing:2px;user-select:all}
+.contact button{border:1px solid #aaa;padding:9px 16px;font-size:14px}
+.contact button:hover{background:white;color:black}
+@media(max-width:720px){
+ #about .services{width:100%;clear:both}
+ #about .stamp{width:18vw;margin:0 0 15px 8px}
+ #about h2{font-size:clamp(21px,6vw,28px)}
+ #about p{font-size:14px}
+ .contact{gap:12px}.contact span{width:100%}.contact strong{font-size:20px}
+}
