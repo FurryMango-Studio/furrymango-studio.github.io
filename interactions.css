@@ -40,25 +40,25 @@ body>section:not(.lead){background-image:none}
 body>section:before,main#home:before{
  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
  background:url(images/dimen-lines.svg) right -80px top -80px / 1440px 960px repeat;
- opacity:.14;
+ opacity:0.098;
  mask-image:linear-gradient(100deg,#000 0%,#0003 28%,#0001 50%,#0009 85%,#000 100%);
 }
 body>#about:before,body>.lead:before{
  background-position:right -160px top -240px;
  mask-image:linear-gradient(90deg,#0005,transparent 32%,#0004 54%,#000 90%);
 }
-body>.lead:before{opacity:.1}
-body>.guide:before{opacity:.11;mask-image:linear-gradient(90deg,black,#0002 20%,#0001 80%,black)}
+body>.lead:before{opacity:0.07}
+body>.guide:before{opacity:0.077;mask-image:linear-gradient(90deg,black,#0002 20%,#0001 80%,black)}
 body>#issues:before,body>#examples:before{background-position:left -240px top -320px}
 main#home:before{
- z-index:0;opacity:.115;
+ z-index:0;opacity:0.0805;
  background-position:left -80px top -140px;
  mask-image:linear-gradient(90deg,black,transparent 43%,transparent 85%,#0008);
 }
 main#home>[aria-live]{position:relative}
 @media(max-width:760px){
- body>section:before,main#home:before{background-size:720px 480px;opacity:.095}
- body>#about:before,body>.lead:before{opacity:.09}
+ body>section:before,main#home:before{background-size:720px 480px;opacity:0.0665}
+ body>#about:before,body>.lead:before{opacity:0.063}
 }
 @media(prefers-reduced-motion:no-preference){
  @keyframes assemble-lines{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}

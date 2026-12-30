@@ -18,9 +18,15 @@
  let active=null
  let hovered=null
  let indicated=null
+ function drawMarker(){
+  if(reduce.matches || !marker.animate)return
+  marker.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],
+    {duration:390,easing:'steps(12,end)'})
+ }
  for(const link of links){
   link.addEventListener('pointerenter',event=>{
    if(event.pointerType==='touch')return
+   if(indicated===link)drawMarker()
    hovered=link
    progress()
   })
@@ -62,13 +68,15 @@
   const box=header.getBoundingClientRect()
   const rect=(target===brand?brand.querySelector('.seal'):target).getBoundingClientRect()
   const x=Math.round(rect.left-box.left-header.clientLeft)
-  const y=Math.round(Math.min(rect.bottom-box.top-header.clientTop+(rect.height<32?5:-3),header.clientHeight-9))
+  const y=Math.round(Math.min(rect.top+rect.height/2-box.top-header.clientTop+(target===brand?rect.height/2+2:15),header.clientHeight-9))
   const width=Math.round(rect.width)
+  const initial=!indicated
   const start=indicated && indicated!==target?marker.getBoundingClientRect():null
   indicated=target
   marker.style.left=x+'px'
   marker.style.top=y+'px'
   marker.style.width=width+'px'
+  if(initial)drawMarker()
   if(start && !reduce.matches && marker.animate){
    const dx=start.left-box.left-header.clientLeft-x
    const dy=start.top-box.top-header.clientTop-y
