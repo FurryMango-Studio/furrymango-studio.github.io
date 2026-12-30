@@ -1,1 +1,1 @@
-window.publicIssues={"updated": "2026-12-31 01:12", "rows": [{"id": 1, "project": "岩律", "title": "地面偶尔出现大量细小空洞", "sync": "已关联", "state": "待处理", "version": "", "linked": 0, "date": "2026-12-31"}]};
+window.publicIssues={"updated": "2026-12-31 06:53", "rows": [{"id": 1, "project": "岩律", "title": "地面偶尔出现大量细小空洞", "sync": "已关联", "state": "已完成", "date": "2026-12-31", "version": "", "linked": 0}]};
