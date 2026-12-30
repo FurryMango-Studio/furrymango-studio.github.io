@@ -20,9 +20,15 @@
   const term=query.value.trim().toLowerCase()
   for(const row of rows){
    if(product.value && product.value!==row.project || status.value && status.value!==row.state)continue
-   if(!('#'+row.id+' '+row.project+' '+row.title).toLowerCase().includes(term))continue
+   if(!('#'+row.id+' '+row.project+' '+row.title+' '+(row.version||'')).toLowerCase().includes(term))continue
    const tr=body.insertRow()
    for(const value of ['#'+row.id,row.project,row.title,row.state,row.date])tr.insertCell().textContent=value
+   if(row.version || row.linked){
+    const detail=document.createElement('small')
+    detail.textContent=row.linked?'见工单 #'+row.linked:(row.state==='已发布'?'版本 ':'预计 ')+row.version
+    detail.style.cssText='display:block;font-size:12px;margin-top:6px'
+    tr.cells[3].append(detail)
+   }
    if(row.sync && row.sync!=='已关联'){
     const note=document.createElement('small')
     note.textContent=row.sync==='本地'?'本地工单':'同步'+row.sync
@@ -30,7 +36,7 @@
     tr.cells[3].append(note)
    }
    tr.cells[2].dataset.date=row.date
-   if(/已完成|已解决|已修复/.test(row.state))tr.cells[3].className='done'
+   if(row.state==='已发布')tr.cells[3].className='done'
   }
   byId('total').textContent='显示 '+body.rows.length+' / '+rows.length+' 条'
   byId('empty').hidden=body.rows.length>0
