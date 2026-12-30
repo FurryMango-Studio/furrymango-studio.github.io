@@ -6,7 +6,7 @@
  document.body.append(line)
  const header=document.querySelector('header')
  function pinNav(){
-  header.classList.toggle('compact',scrollY>0 && scrollY>=Math.min(64,document.documentElement.scrollHeight-innerHeight-1))
+  header.classList.toggle('compact',scrollY>0)
  }
  pinNav()
  window.addEventListener('pageshow',pinNav)
