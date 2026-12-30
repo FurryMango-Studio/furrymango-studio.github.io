@@ -34,3 +34,33 @@
  .pixel-echo{position:fixed;width:5px;height:5px;background:white;pointer-events:none;z-index:20;box-shadow:0 0 1px #000}
 }
 @media(prefers-reduced-motion:reduce){.reading-line,.pixel-echo{display:none}}
+/* The studio mark enlarged to an 80px stroke on a 160px grid. */
+body>section,main#home{isolation:isolate;position:relative}
+body>section:not(.lead){background-image:none}
+body>section:before,main#home:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:url(images/dimen-lines.svg) right -80px top -80px / 1440px 960px repeat;
+ opacity:.14;
+ mask-image:linear-gradient(100deg,#000 0%,#0003 28%,#0001 50%,#0009 85%,#000 100%);
+}
+body>#about:before,body>.lead:before{
+ background-position:right -160px top -240px;
+ mask-image:linear-gradient(90deg,#0005,transparent 32%,#0004 54%,#000 90%);
+}
+body>.lead:before{opacity:.1}
+body>.guide:before{opacity:.11;mask-image:linear-gradient(90deg,black,#0002 20%,#0001 80%,black)}
+body>#issues:before,body>#examples:before{background-position:left -240px top -320px}
+main#home:before{
+ z-index:0;opacity:.115;
+ background-position:left -80px top -140px;
+ mask-image:linear-gradient(90deg,black,transparent 43%,transparent 85%,#0008);
+}
+main#home>[aria-live]{position:relative}
+@media(max-width:760px){
+ body>section:before,main#home:before{background-size:720px 480px;opacity:.095}
+ body>#about:before,body>.lead:before{opacity:.09}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes assemble-lines{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+ main#home:before,body>.lead:before{animation:assemble-lines 1.1s steps(20) backwards}
+}
