@@ -39,20 +39,20 @@ body>section,main#home{isolation:isolate;position:relative}
 body>section:not(.lead){background-image:none}
 body>section:before,main#home:before{
  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
- background:url(images/dimen-lines.svg) right -80px top -80px / 1440px 960px repeat;
+ background:url(images/dimen-lines.svg) right -80px top calc(-80px + var(--drift,0px)) / 1440px 960px repeat;
  opacity:0.08330;
  mask-image:linear-gradient(100deg,#000 0%,#0003 28%,#0001 50%,#0009 85%,#000 100%);
 }
 body>#about:before,body>.lead:before{
- background-position:right -160px top -240px;
+ background-position:right -160px top calc(-240px + var(--drift,0px));
  mask-image:linear-gradient(90deg,#0005,transparent 32%,#0004 54%,#000 90%);
 }
 body>.lead:before{opacity:0.0595}
 body>.guide:before{opacity:0.06545;mask-image:linear-gradient(90deg,black,#0002 20%,#0001 80%,black)}
-body>#issues:before,body>#examples:before{background-position:left -240px top -320px}
+body>#issues:before,body>#examples:before{background-position:left -240px top calc(-320px + var(--drift,0px))}
 main#home:before{
  z-index:0;opacity:0.068425;
- background-position:left -80px top -140px;
+ background-position:left -80px top calc(-140px + var(--drift,0px));
  mask-image:linear-gradient(90deg,black,transparent 43%,transparent 85%,#0008);
 }
 main#home>[aria-live]{position:relative}
@@ -67,3 +67,19 @@ main#home:before,body>.lead:before{
 }
 main#home:before{--side-fade:linear-gradient(90deg,black,transparent 43%,transparent 85%,#0008)}
 body>.lead:before{--side-fade:linear-gradient(90deg,#0005,transparent 32%,#0004 54%,#000 90%)}
+
+/* Reserve each image slot before the browser knows its intrinsic dimensions. */
+#about img.stamp,.entry img[width]{aspect-ratio:1;height:auto}
+#cards .project img{flex-shrink:0}
+#cards .strip button{flex:1 1 0}
+#gallery .photo-frame{width:100%;aspect-ratio:16/9;max-height:65svh;margin:12px 0;background:#333}
+#gallery #photo{width:100%;height:100%;margin:0}
+#home:is(main),#thumbs .thumb,#cards .strip button{background-color:#333}
+.image-fades img:not(.loaded):not(.unavailable){
+ background:#333;object-position:-9999px -9999px!important;color:transparent;
+}
+.image-fades img.unavailable{background:#333;color:white;font-size:13px}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes image-ready{from{opacity:0}to{opacity:1}}
+ .image-fades img.loaded{animation:image-ready .45s ease-out}
+}

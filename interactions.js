@@ -93,6 +93,19 @@
  }
  pinNav()
  window.addEventListener('pageshow',pinNav)
+ const layers=Array.from(document.querySelectorAll('main#home,body>section'))
+ function parallax(){
+  const speed=innerWidth<=760 ? .07 : .12
+  const offsets=layers.map(layer=>{
+   const rect=layer.getBoundingClientRect()
+   if(reduce.matches)return 0
+   if(rect.bottom<0 || rect.top>innerHeight)return null
+   return Math.round((innerHeight/2-rect.top-rect.height/2)*speed)
+  })
+  offsets.forEach((offset,i)=>{
+   if(offset!==null)layers[i].style.setProperty('--drift',offset+'px')
+  })
+ }
  let pending=false
  function progress(){
   if(pending)return
@@ -100,6 +113,7 @@
   requestAnimationFrame(()=>{
    pinNav()
    updateMarker()
+   parallax()
    const height=document.documentElement.scrollHeight-innerHeight
    line.style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/Math.max(1,height)))+')'
    pending=false
@@ -153,6 +167,29 @@
   const button=event.target.closest('#copyGroup,.copy,.tabs button,.project,.thumb,#reset')
   if(button)echo(button)
  })
+ // Decode cached and lazy images alike. Ignore results for a slide that has since changed.
+ const requests=new WeakMap()
+ function prepareImage(img){
+  const token={}
+  requests.set(img,token)
+  img.classList.remove('loaded','unavailable')
+  if(!img.getAttribute('src'))return
+  function finish(){
+   if(requests.get(img)!==token)return
+   img.classList.add(img.naturalWidth?'loaded':'unavailable')
+  }
+  if(img.complete){
+   if(img.decode)img.decode().then(finish,finish)
+   else finish()
+  }
+ }
+ for(const img of document.images){
+  img.addEventListener('load',()=>prepareImage(img))
+  img.addEventListener('error',()=>img.classList.add('unavailable'))
+  prepareImage(img)
+  new MutationObserver(()=>prepareImage(img)).observe(img,{attributes:true,attributeFilter:['src']})
+ }
+ document.documentElement.classList.add('image-fades')
  const scene=document.querySelector('#scene')
  if(scene && scene.animate){
   let zoom
